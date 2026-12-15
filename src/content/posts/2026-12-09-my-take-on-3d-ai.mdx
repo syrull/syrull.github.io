@@ -1,0 +1,237 @@
+---
+title: "I Asked Astra 6.3 to Build a 3D City. I Spent 3 Hours on a Door."
+pubDate: "2026-12-12"
+description: "I wanted to recreate Larracos from Dungeon Crawler Carl in Blender. I ended up spending 2-3 hours on a door."
+tags:
+  - 3D
+  - AI
+toc: true
+
+---
+import ImageGallery from '../../components/ImageGallery.astro';
+import image1 from '../../assets/2026-12-12-16-13-43.png';
+import image2 from '../../assets/2026-12-12-16-16-18.png';
+import image3 from '../../assets/2026-12-12-16-21-32.png';
+import image4 from '../../assets/2026-12-12-16-21-39.png';
+import image5 from '../../assets/2026-12-12-16-21-43.png';
+import image6 from '../../assets/2026-12-12-16-21-50.png';
+import image7 from '../../assets/2026-12-12-16-21-55.png';
+import image8 from '../../assets/2026-12-12-16-28-29.png';
+import image9 from '../../assets/2026-12-12-16-28-35.png';
+import image10 from '../../assets/2026-12-12-16-28-38.png';
+import image11 from '../../assets/2026-12-12-16-28-43.png';
+import image12 from '../../assets/2026-12-12-16-31-22.png';
+import image13 from '../../assets/2026-12-12-16-31-27.png';
+import image14 from '../../assets/2026-12-12-16-31-37.png';
+import image15 from '../../assets/2026-12-12-16-31-42.png';
+import image16 from '../../assets/2026-12-12-16-31-48.png';
+import image17 from '../../assets/2026-12-12-16-31-53.png';
+import image18 from '../../assets/2026-12-12-16-31-58.png';
+import image19 from '../../assets/2026-12-12-16-36-21.png';
+import image20 from '../../assets/2026-12-12-16-38-25.png';
+import image21 from '../../assets/2026-12-12-16-38-35.png';
+import image22 from '../../assets/2026-12-12-16-39-04.png';
+import image23 from '../../assets/2026-12-12-16-39-19.png';
+import image24 from '../../assets/2026-12-12-16-39-27.png';
+import image25 from '../../assets/2026-12-12-16-43-51.png';
+import image26 from '../../assets/2026-12-12-16-44-00.png';
+import image27 from '../../assets/2026-12-12-16-44-14.png';
+import image28 from '../../assets/2026-12-12-16-44-36.png';
+import image29 from '../../assets/2026-12-12-16-45-03.png';
+import image30 from '../../assets/2026-12-12-16-53-04.png';
+import image31 from '../../assets/2026-12-12-16-53-18.png';
+import image32 from '../../assets/2026-12-12-16-53-24.png';
+import image33 from '../../assets/2026-12-12-16-53-29.png';
+import image34 from '../../assets/2026-12-12-16-53-33.png';
+import image35 from '../../assets/2026-12-12-16-53-38.png';
+import image36 from '../../assets/2026-12-12-16-53-50.png';
+import image54 from '../../assets/2026-12-12-22-15-32.png';
+import image55 from '../../assets/2026-12-12-22-15-13.png';
+import image56 from '../../assets/2026-12-12-22-15-20.png';
+import image57 from '../../assets/2026-12-12-22-15-26.png';
+import image58 from '../../assets/2026-12-12-22-15-43.png';
+
+I wanted to slop some 3D and recreate a whole "level" from *Dungeon Crawler Carl*. Let me tell you how I ended up spending 2-3 hours on a single door.
+
+# The initial goal: Larracos
+
+I really love *Dungeon Crawler Carl*. The worldbuilding is top-notch, and I've always wanted to explore some of the places from the books. I wanted to LOOK at what those aliens slopped together here on Earth!
+
+So every time a new image model comes out, I immediately give it a proper long description of what I want to see. Most of the time I get some bullshit completely unrelated to what I described.
+
+Then Astra 6.3 came out, and I saw a bunch of posts on X where people were basically creating GTA 7. The 3D stuff looked quite good. Even the lighting, the fog and so on looked right. I figured what I wanted to do was doable.
+
+So I picked Larracos, a city on the ninth floor. Here's some fan art:
+
+![Larracos Fan Art](../../assets/Larracos.png)
+
+I grabbed the reference images and descriptions, bundled the whole thing into a folder and asked Astra to basically go and do it in Blender.
+
+The results were really, really bad. I didn't save any screenshots because I didn't think I'd be writing this, but imagine the same building repeated in a circle. And by "building" I mean a bunch of squares with different colored squares inside them. There were a few more detailed buildings, but that was the gist of it.
+
+I just deleted the whole thing and thought, alright, let's start small.
+
+# A single house
+
+I generated some simple descriptions of the buildings in the city, picked one and asked Astra to create it. This time it did "a bit" better:
+
+<ImageGallery images={[{ src: image1, alt: 'Initial house render viewed from above, with an open central roof' }]} />
+
+"Looks" good from afar, right? Yeah, well, let's look a bit closer:
+
+<ImageGallery images={[{ src: image2, alt: 'View into the open roof showing exposed interior timber' }]} />
+
+Floating wooden planks. Zoom in even closer and we're back to the bunch of squares. I guess this would be a good asset to use as filler somewhere in the distance. It resembles a house. I specifically asked for a detailed one, though.
+
+I told Astra to go ahead and create some textures or find free textures and assets online. It found some pretty good textures, but it couldn't find the assets, so it started to slop its own. I guess that's understandable since a lot of those assets are paid, and with good reason.
+
+Alright, after fixing stuff here and there, we got this:
+
+<ImageGallery
+	images={[
+		{ src: image3, alt: 'First detailed house iteration seen from the street' },
+		{ src: image4, alt: 'Timber-framed facade with a steep gabled roof' },
+		{ src: image5, alt: 'Stone arched entrance and timber-framed windows' },
+		{ src: image6, alt: 'Close-up of a shuttered window and stone sill' },
+		{ src: image7, alt: 'Front view of the first timber-and-stone house iteration' },
+	]}
+/>
+
+Take a look at the balconies. The wooden boards supporting them go right through the windows on the floor below. Some of the planks around the windows are just floating there, and there's a bunch of random stuff clipping through the walls.
+
+Ignoring all of that, it looked fine, at least to my eyes.
+
+I wanted to know what else was wrong with it, so I asked Gemini if the structure made any sense and oh boi... It roasted the fuck out of it to the point where I started to hate the whole thing.
+
+But what if I fed its output back to Astra? Here we go, second iteration:
+
+<ImageGallery
+	images={[
+		{ src: image8, alt: 'Second house iteration viewed from below, with projecting balconies' },
+		{ src: image9, alt: 'Timber balconies and hanging awnings on the house facade' },
+		{ src: image10, alt: 'Wide exterior view of the second house iteration' },
+		{ src: image11, alt: 'Shadowed view of the timber balconies and stone facade' },
+	]}
+/>
+
+Now the clipping and the other problems "seem" to be fixed. I was pretty happy with the result, so let's put it to Gemini again...
+
+Again, mega roast. Here's version 3:
+
+<ImageGallery
+	images={[
+		{ src: image12, alt: 'House facade with striped awnings over its balconies' },
+		{ src: image13, alt: 'Leaded windows set into a timber-framed wall' },
+		{ src: image14, alt: 'Close-up of a projecting timber window frame and supports' },
+		{ src: image15, alt: 'Stone-and-timber windows with diagonal wooden braces' },
+		{ src: image16, alt: 'Wooden door and window-frame joinery details' },
+		{ src: image17, alt: 'Close-up of a braced wooden door panel' },
+		{ src: image18, alt: 'Street view of the third house iteration' },
+	]}
+/>
+
+This was the point where I started looking up how medieval houses were actually built. Should the stone go all the way to the top? Shouldn't the heavier stuff be at the bottom of the building?
+
+Then I looked at what the wooden boards supporting the balconies were attached to... Nothing.
+
+And here's how the planks lined up:
+
+<ImageGallery images={[{ src: image19, alt: 'Close-up of misaligned timber planks at a wall joint' }]} />
+
+Holy slop...
+
+The stone arches were also way too close to the balcony above them. At that point I realized this MIGHT not be doable. Anyway, for the sake of it, I went through a few more iterations to fix those issues and make the house a bit more symmetrical:
+
+<ImageGallery
+	images={[
+		{ src: image20, alt: 'Stone-and-timber facade with balconies and a hanging sign' },
+		{ src: image21, alt: 'Wide corner view of the timber-framed house' },
+		{ src: image22, alt: 'Top-down view of the house showing its open roof' },
+		{ src: image23, alt: 'Underside of the stone arches supporting a balcony' },
+		{ src: image24, alt: 'Street-level entrance with crates outside the house' },
+	]}
+/>
+
+Hmm... Not bad, I thought. I even liked the little details it added, like the crates and the new stonework.
+
+# Until I saw the roof...
+
+Oh boi, this roof was the turning point.
+
+Of course, I went into research mode again. What are those roofs called? How are they constructed? What did they look like in medieval times?
+
+I saw a bunch of weird stuff, but this roof was plain bad. A bunch of the joints made no sense. And the drainage... If you look closely, the water just spawns out of nowhere.
+
+Alright, let's try to fix that. For the sake of not spamming, I'll skip 2-3 iterations:
+
+<ImageGallery
+	images={[
+		{ src: image25, alt: 'Roof edge and timber eaves on the house' },
+		{ src: image26, alt: 'Wooden rain barrels beside the stone wall' },
+		{ src: image27, alt: 'Intersecting roof ridges above the timber facade' },
+	]}
+/>
+
+Yup, the sides are missing...
+
+<ImageGallery images={[{ src: image28, alt: 'Leaded-glass arched window framed by stonework and flowers' }]} />
+
+This window looks odd af...
+
+<ImageGallery images={[{ src: image29, alt: 'Close-up of intersecting gray roof ridges' }]} />
+
+This was an attempt to make the roof look like one I found while researching medieval houses.
+
+And YES YES I KNOW, nobody's going to notice any of this if it's one of 31941393431 buildings. But what if I wanted this particular house to be a big part of the story? I wanted to walk up to it and look at it. That's the whole reason I started doing this.
+
+So I thought, why don't I make the individual assets the way I want them first and then put them into a bare-bones house?
+
+# Let's start with a simple door
+
+I found a REAL door I liked, posted a picture of it and told Astra, "Create me a 3D asset out of it."
+
+Here are the first results:
+
+<ImageGallery
+	images={[
+		{ src: image30, alt: 'First full-length wooden door model' },
+		{ src: image31, alt: 'Close-up of the door planks and iron strap hinge' },
+		{ src: image32, alt: 'Front view of an arched wooden door with a transom' },
+		{ src: image33, alt: 'Ring knocker, keyhole, and iron studs on the door' },
+		{ src: image34, alt: 'Carved wooden panel above the door' },
+		{ src: image35, alt: 'Close-up of iron straps and nail heads on the door' },
+		{ src: image36, alt: 'Full view of the studded wooden door with iron hardware' },
+	]}
+/>
+
+Okay, I liked the details above the door. Now look at the long horizontal bars. They're called "bean-end strap hinges." There are no nails at the ends, so the last wooden plank is hanging there again.
+
+The handle is in the air. No bolts holding it in place, no details, just a perfectly round ring. I asked Gemini what the structural errors were, and it roasted the door as well, lmao.
+
+Also, note how the locks are locking nothing. Kinda like security nowadays...
+
+I decided to spend some more time getting it right. I spent probably 2-3 hours researching doors, hinges, locks and so on. It took 15 iterations to get a door I liked.
+
+For the curious people, here's how it looked at the end:
+
+<ImageGallery
+	images={[
+		{ src: image54, alt: 'Finished wooden door shown in an exterior view' },
+		{ src: image55, alt: 'Close-up of the iron ring knocker and keyhole' },
+		{ src: image56, alt: 'Weathered door planks with round iron studs' },
+		{ src: image57, alt: 'Close-up of the finished door hinge and mounting plates' },
+		{ src: image58, alt: 'Close-up of the weathered planks and iron fasteners' },
+	]}
+/>
+
+# Would I do it again?
+
+For a house somewhere in the distance? Yeah, I would've stopped a few iterations in and been pretty happy with it.
+
+For the door, feeding Gemini's roasts back to Astra helped. By the end, I'd read enough about hinges and locks to at least have an idea of what to look for myself. STRUCTURALLY, the door finally made sense to me.
+
+It still didn't look quite right, though. How do I get the wooden planks to look worn? What about the slightly damaged hinges, the damaged frame and so on? That's where I got stuck with the textures, the brushes and all the HUMAN stuff that goes into making those assets. I'd probably do that part by hand next time.
+
+Anyway, I wanted to explore Larracos. I have a door now.
+
+P.S. I've seen a lot of people on X raving about what Astra can do in 3D. I think it's a bit overhyped. Sure, it can give you a pretty decent house, but you still have to check what the hell the balconies are attached to. At least for now.

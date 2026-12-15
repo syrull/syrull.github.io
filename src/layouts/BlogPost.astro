@@ -191,7 +191,7 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 				const lightbox = document.getElementById('lightbox') as HTMLDivElement | null;
 				const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
 				if (!lightbox || !lightboxImg) return;
-				const images = document.querySelectorAll('.prose img');
+				const images = document.querySelectorAll('.prose img:not([data-gallery-image])');
 				images.forEach(img => {
 					(img as HTMLImageElement).style.cursor = 'pointer';
 					img.addEventListener('click', function(this: HTMLImageElement) {

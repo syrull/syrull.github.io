@@ -1,0 +1,281 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+type Props = {
+	images: {
+		src: ImageMetadata;
+		alt: string;
+	}[];
+};
+
+const { images } = Astro.props;
+---
+
+<section
+	class="image-gallery"
+	data-image-gallery
+	data-image-count={images.length}
+	aria-label="Image gallery"
+>
+	<div class="gallery-grid">
+		{images.map((image, index) => (
+			<button
+				class="gallery-thumbnail"
+				type="button"
+				data-gallery-trigger
+				aria-label={`Open ${image.alt}, image ${index + 1} of ${images.length}`}
+			>
+				<Image src={image.src} alt={image.alt} loading="lazy" data-gallery-image />
+			</button>
+		))}
+	</div>
+	<dialog class="gallery-dialog" aria-label="Image viewer">
+		<div class="dialog-content">
+			<button class="dialog-close" type="button" data-gallery-close aria-label="Close image viewer">
+				<svg class="dialog-icon" aria-hidden="true" viewBox="0 0 24 24">
+					<path d="M7 7l10 10M17 7 7 17" />
+				</svg>
+			</button>
+			<div class="dialog-image-wrap">
+				<button class="dialog-nav" type="button" data-gallery-previous aria-label="Previous image">
+					<svg class="dialog-icon" aria-hidden="true" viewBox="0 0 24 24">
+						<path d="m15 18-6-6 6-6" />
+					</svg>
+				</button>
+				<figure>
+					<img class="gallery-full-image" src="data:," alt="" />
+					<figcaption class="gallery-caption"></figcaption>
+				</figure>
+				<button class="dialog-nav" type="button" data-gallery-next aria-label="Next image">
+					<svg class="dialog-icon" aria-hidden="true" viewBox="0 0 24 24">
+						<path d="m9 18 6-6-6-6" />
+					</svg>
+				</button>
+			</div>
+		</div>
+	</dialog>
+</section>
+
+<style>
+	.image-gallery {
+		margin-block: 1.5rem 2rem;
+	}
+
+	.gallery-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+		gap: 0.6rem;
+	}
+
+	.gallery-thumbnail {
+		display: block;
+		aspect-ratio: 4 / 3;
+		padding: 0;
+		overflow: hidden;
+		background: var(--bg-subtle);
+		border: 1px solid var(--border);
+		border-radius: 6px;
+		cursor: zoom-in;
+	}
+
+	.gallery-thumbnail :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.2s ease;
+	}
+
+	.gallery-thumbnail:hover :global(img) {
+		transform: scale(1.04);
+	}
+
+	.gallery-thumbnail:focus-visible,
+	.dialog-close:focus-visible,
+	.dialog-nav:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+
+	.gallery-dialog {
+		width: min(96vw, 1100px);
+		max-width: none;
+		height: min(88vh, 820px);
+		max-height: none;
+		margin: auto;
+		inset: 0;
+		padding: 1rem 1.25rem;
+		color: var(--text);
+		background: var(--bg);
+		border: 1px solid var(--border);
+		border-radius: 12px;
+		overflow: hidden;
+	}
+
+	.gallery-dialog::backdrop {
+		background: rgb(0 0 0 / 78%);
+	}
+
+	.dialog-content {
+		display: grid;
+		grid-template-rows: auto minmax(0, 1fr);
+		height: 100%;
+		min-height: 0;
+	}
+
+	.dialog-close {
+		display: grid;
+		place-items: center;
+		justify-self: end;
+		width: 2.5rem;
+		height: 2.5rem;
+		margin-bottom: 0.35rem;
+		padding: 0;
+	}
+
+	.dialog-image-wrap {
+		display: grid;
+		grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
+		align-items: center;
+		gap: 0.75rem;
+		min-height: 0;
+	}
+
+	.dialog-image-wrap figure {
+		display: grid;
+		grid-template-rows: minmax(0, 1fr) auto;
+		justify-items: center;
+		width: 100%;
+		height: 100%;
+		min-width: 0;
+		min-height: 0;
+		gap: 0.5rem;
+		margin: 0;
+	}
+
+	.gallery-full-image {
+		display: block;
+		width: 100%;
+		height: 100%;
+		min-height: 0;
+		object-fit: contain;
+	}
+
+	.gallery-caption {
+		color: var(--text-secondary);
+		font-size: 0.85rem;
+		text-align: center;
+	}
+
+	.dialog-close,
+	.dialog-nav {
+		color: var(--text);
+		background: var(--bg-subtle);
+		border: 1px solid var(--border);
+		border-radius: 50%;
+		font: inherit;
+		cursor: pointer;
+		transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+	}
+
+	.dialog-close:hover,
+	.dialog-nav:hover {
+		border-color: var(--accent);
+		color: var(--accent);
+		background: var(--bg);
+	}
+
+	.dialog-nav {
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		padding: 0;
+	}
+
+	.dialog-icon {
+		display: block;
+		width: 1rem;
+		height: 1rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.image-gallery[data-image-count='1'] .dialog-nav {
+		visibility: hidden;
+	}
+
+	@media (max-width: 540px) {
+		.gallery-grid {
+			grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+		}
+
+		.gallery-dialog {
+			width: 96vw;
+			height: 82vh;
+			padding: 0.65rem;
+		}
+
+		.dialog-image-wrap {
+			grid-template-columns: 2rem minmax(0, 1fr) 2rem;
+			gap: 0.35rem;
+		}
+
+		.dialog-nav {
+			width: 2rem;
+			height: 2rem;
+		}
+	}
+</style>
+
+<script>
+	const galleries = document.querySelectorAll<HTMLElement>('[data-image-gallery]');
+
+	galleries.forEach((gallery) => {
+		const thumbnails = Array.from(
+			gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-trigger]'),
+		);
+		const dialog = gallery.querySelector<HTMLDialogElement>('.gallery-dialog');
+		const fullImage = dialog?.querySelector<HTMLImageElement>('.gallery-full-image');
+		const caption = dialog?.querySelector<HTMLElement>('.gallery-caption');
+		const closeButton = dialog?.querySelector<HTMLButtonElement>('[data-gallery-close]');
+		const previousButton = dialog?.querySelector<HTMLButtonElement>('[data-gallery-previous]');
+		const nextButton = dialog?.querySelector<HTMLButtonElement>('[data-gallery-next]');
+
+		if (!dialog || !fullImage || !caption || !closeButton || !previousButton || !nextButton || thumbnails.length === 0) {
+			throw new Error('Image gallery markup is incomplete.');
+		}
+
+		let activeIndex = 0;
+
+		const showImage = (index: number) => {
+			activeIndex = (index + thumbnails.length) % thumbnails.length;
+			const thumbnailImage = thumbnails[activeIndex].querySelector('img');
+
+			if (!thumbnailImage) {
+				throw new Error('Image gallery thumbnail is missing its image.');
+			}
+
+			fullImage.src = thumbnailImage.currentSrc || thumbnailImage.src;
+			fullImage.alt = thumbnailImage.alt;
+			caption.textContent = `${thumbnailImage.alt} (${activeIndex + 1} of ${thumbnails.length})`;
+		};
+
+		thumbnails.forEach((thumbnail, index) => {
+			thumbnail.addEventListener('click', () => {
+				showImage(index);
+				dialog.showModal();
+			});
+		});
+
+		closeButton.addEventListener('click', () => dialog.close());
+		previousButton.addEventListener('click', () => showImage(activeIndex - 1));
+		nextButton.addEventListener('click', () => showImage(activeIndex + 1));
+		dialog.addEventListener('click', (event) => {
+			if (event.target === dialog) dialog.close();
+		});
+	});
+</script>
